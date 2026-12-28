@@ -1,0 +1,4 @@
+﻿strategy,file,checkpoint_epoch,frozen_epochs,full_epochs,selection,weights_sha256
+head_only,S12/head_only/best.pt,45,45,0,original_validation_best,a10e8657d547a46730d8c885bff8e79c7f9eaa88803ed92c5ffaa7c07a36a99f
+full_from_start,S12/full_from_start/epoch_40.pt,40,0,40,fixed_endpoint_post_hoc,ac142fdb6043ac0a603739ecdebbd5b9fbf088f899fe1bfcbc4e4baf7035321e
+two_stage,resnet101_20000/best.pt,45,5,40,original_validation_best,cd3cd496715356036bb4cbe8460d00ea4ee1235834b4ca204f16743ae126a51b

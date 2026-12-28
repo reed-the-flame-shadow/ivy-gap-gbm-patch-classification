@@ -1,0 +1,34 @@
+{
+  "run": "resnet101_20000",
+  "total_epochs": 45,
+  "frozen": 5,
+  "full": 40,
+  "training_per_class": 20000,
+  "validation_per_class": 1000,
+  "seed_tiles": 42,
+  "classes": [
+    "PNZ",
+    "HBV",
+    "IT",
+    "LE",
+    "MVP",
+    "NE",
+    "BG",
+    "PAN_PNN",
+    "CT_Classical",
+    "CT_Mesenchymal",
+    "CT_Neural",
+    "CT_Proneural"
+  ],
+  "holdout": [
+    "W13",
+    "W21",
+    "W27",
+    "W48"
+  ],
+  "indices_sha256": "684d82a0c0c06b3abfab0798c28122d4bbaebf578d94371bee1a3566223df7b7",
+  "sampling": "Shuffle each class once, draw 1000 validation then 20000 training without replacement.",
+  "layout": "Training first, validation last. One-based x * grid_height + y + 1.",
+  "scope": "Submission subset. The 75 development sections are unchanged. The exploratory holdout was reviewed after earlier predictions. W21 and W27 had participated in earlier experiments.",
+  "submission_manifest_sha256": "4fa8ef6c6ee745901190e462d38ac1039118cba26e8496e556d93700248ac26e"
+}

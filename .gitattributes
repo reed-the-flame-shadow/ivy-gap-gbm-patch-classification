@@ -1,0 +1,6 @@
+* text=auto eol=lf
+image_sources.csv -text
+**/core/*.py -text
+**/cohort/plan.json -text
+*.json -text
+*.csv -text

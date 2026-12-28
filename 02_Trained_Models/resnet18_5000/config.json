@@ -1,0 +1,38 @@
+{
+  "arch": 18,
+  "per_class": 5000,
+  "n_train": 60000,
+  "n_valid": 12000,
+  "sampling": "class-wise random, separate tiles on shared development slides",
+  "seed": 42,
+  "indices_sha256": "684d82a0c0c06b3abfab0798c28122d4bbaebf578d94371bee1a3566223df7b7",
+  "weights": "resnet18-f37072fd.pth",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "frozen": 2,
+  "full": 20,
+  "gamma": 0.8,
+  "step_size": 10,
+  "optimizer": "Adam",
+  "lr": 0.01,
+  "batch_size": 64,
+  "shuffle_train_and_valid": true,
+  "loss": "CrossEntropyLoss",
+  "size": 32,
+  "flip_horizontal": 0.5,
+  "flip_vertical": 0.5,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "precision": "float32",
+  "phases": "frozen backbone (BN train), restore best frozen weights, unfreeze all; carry Adam and StepLR",
+  "selection": "highest internal validation accuracy within fine-tuning, first in a tie",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128"
+}
