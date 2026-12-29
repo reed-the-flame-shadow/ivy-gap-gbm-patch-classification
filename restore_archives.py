@@ -1,4 +1,4 @@
-"""Check the six data ZIPs and restore them into the project. Standard library, Python 3.11+."""
+"""Check the study data ZIPs and restore them into the project. Standard library, Python 3.11+."""
 import argparse
 import hashlib
 import os
@@ -17,10 +17,20 @@ def checksum(stream):
 
 def archives(folder):
     manifest = (ROOT / "data_checksums.sha256").read_text("ascii").splitlines()
-    if len(manifest) != 6:
-        raise ValueError("Expected six data archives in data_checksums.sha256")
+    expected = {}
     for line in manifest:
         digest, name = line.split("  ", 1)
+        expected[name] = digest
+    parts = [name for name in expected if name.startswith("02_Trained_Models_")]
+    if len(manifest) != 12 or len(expected) != 12 or len(parts) != 7:
+        raise ValueError("Expected 12 data archives including seven model ZIPs")
+    # Existing local copies may still have the original single archive.
+    legacy = "02_Trained_Models.zip"
+    if (folder / legacy).is_file() and not any((folder / n).exists() for n in parts):
+        for name in parts:
+            del expected[name]
+        expected[legacy] = "dfd352d665f87d6e4d3a15be23bf507721656e40c7cb7392224baa9d3b342edd"
+    for name, digest in sorted(expected.items()):
         if Path(name).name != name or not name.endswith(".zip"):
             raise ValueError("Invalid archive name")
         path = folder / name
@@ -45,7 +55,7 @@ def destination(name):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("folder", type=Path, help="Directory containing the six original data ZIPs")
+    p.add_argument("folder", type=Path, help="Directory containing the 12 study data ZIPs")
     p.add_argument("--verify-only", action="store_true", help="Only check the archive hashes")
     a = p.parse_args()
     files = list(archives(a.folder.expanduser().resolve()))

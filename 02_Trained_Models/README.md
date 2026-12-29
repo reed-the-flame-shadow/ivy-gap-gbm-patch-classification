@@ -2,7 +2,7 @@
 
 [简体中文](README_zh.md)
 
-Paths below refer to the restored `02_Trained_Models.zip` files. See the [project guide](../README.md) for setup and verification. Run `python download_data.py --group weights` for initialization weights.
+Extract all seven model ZIPs into the same project root to restore the paths below. See the [project guide](../README.md) for setup and verification. Run `python download_data.py --group weights` for initialization weights.
 
 Image index (`../01_Code_and_Raw_Data/data/Raw_images/index.csv`) · [Patch numbering and script guide](../01_Code_and_Raw_Data/README.md) · [Model checksums](models.csv)
 

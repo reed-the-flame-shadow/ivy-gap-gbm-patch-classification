@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-以下数据路径在恢复 `02_Trained_Models.zip` 后使用。安装与校验命令见[项目说明](../README_zh.md)。 预训练初始化权重请通过 `python download_data.py --group weights` 获取。
+将七个模型 ZIP 解压到同一个项目根目录，即可恢复以下路径。安装与校验命令见[项目说明](../README_zh.md)。预训练初始化权重请通过 `python download_data.py --group weights` 获取。
 
 原始图像索引 (`../01_Code_and_Raw_Data/data/Raw_images/index.csv`) · [图块编号与脚本说明](../01_Code_and_Raw_Data/README_zh.md) · [模型校验表](models.csv)
 

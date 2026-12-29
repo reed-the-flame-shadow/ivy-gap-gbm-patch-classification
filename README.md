@@ -28,23 +28,31 @@ python download_data.py --verify-only
 
 ## Restore the study data from Zenodo
 
-Start with this repository or extract `00_Code.zip` into an empty directory. Save the following six ZIP files from the same study release in one folder. Keep the file names unchanged. For example, use a folder named `archives` under the repository root.
+Start with this repository or extract `00_Code.zip` into an empty directory. Save the following 12 ZIP files from the same study release in one folder. Keep the file names unchanged. For example, use a folder named `archives` under the repository root.
 
 | Archive | Contents |
 |---|---|
 | `01_Study_Inputs.zip` | Final roster, selection history, QC, grids, sampling indices and fixed S12 inputs |
-| `02_Trained_Models.zip` | Six main checkpoints, two S12 controls and training histories |
+| `02_Trained_Models_01_R18_5k_10k.zip` | ResNet-18, 5,000 and 10,000 patches per class |
+| `02_Trained_Models_02_R18_20k.zip` | ResNet-18, 20,000 patches per class |
+| `02_Trained_Models_03_R101_5k.zip` | ResNet-101, 5,000 patches per class |
+| `02_Trained_Models_04_R101_10k.zip` | ResNet-101, 10,000 patches per class |
+| `02_Trained_Models_05_R101_20k.zip` | ResNet-101, 20,000 patches per class |
+| `02_Trained_Models_06_S12_head_only.zip` | S12 classifier-only training, epoch 45 |
+| `02_Trained_Models_07_S12_full_from_start.zip` | S12 full fine-tuning from the outset, epoch 40 |
 | `03_Development.zip` | Development section CSVs, 450 prediction caches and statistics |
 | `03_Holdout.zip` | Holdout section CSVs, 108 main caches, 36 control caches and statistics |
 | `03_Result_Index.zip` | Section index, file paths, model identifiers, palette and evaluation protocol |
 | `04_Supplement.zip` | Tables S1–S12, Data S3 and Data S12 |
+
+**Models only.** Each of the seven model ZIPs contains complete checkpoints and training histories. Select all seven and extract them together into the project root. They share one `02_Trained_Models/` directory. Disable any option that creates a separate folder for each ZIP. Keep the configurations and model indexes provided in the repository or `00_Code.zip`.
 
 ```sh
 python restore_archives.py archives --verify-only
 python restore_archives.py archives
 ```
 
-[restore_archives.py](restore_archives.py) checks all six [SHA-256 digests](data_checksums.sha256) before extracting anything. It reuses identical files and stops at conflicts. The project is restored beside the script, even when the ZIPs are elsewhere. File paths in the guides below refer to the restored layout. Readers who only need the supplementary tables can open `04_Supplement.zip` directly.
+[restore_archives.py](restore_archives.py) checks all 12 [SHA-256 digests](data_checksums.sha256) before extracting anything. It reuses identical files and stops at conflicts. The project is restored beside the script, even when the ZIPs are elsewhere. File paths in the guides below refer to the restored layout. Readers who only need the supplementary tables can open `04_Supplement.zip` directly.
 
 [Inputs and scripts](01_Code_and_Raw_Data/README.md) · [Models](02_Trained_Models/README.md) · [Results](03_Results/README.md) · [Supplementary materials](04_Supplementary_Materials/README.md)
 
@@ -68,7 +76,7 @@ python -m pip install -r requirements.txt
 
 ## Read-only checks
 
-The full archive check needs all six data ZIPs restored plus the original images and masks. The standalone S3 and S12 checks only need the corresponding supplementary data, scripts and Python dependencies.
+The full archive check needs all 12 data ZIPs restored plus the original images and masks. The standalone S3 and S12 checks only need the corresponding supplementary data, scripts and Python dependencies.
 
 These commands check paths and model hashes, verify the S3 sampling split and validate S12 predictions and cross-entropy. None starts training.
 

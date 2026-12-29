@@ -28,23 +28,31 @@ python download_data.py --verify-only
 
 ## 从 Zenodo 恢复研究数据
 
-可直接使用本仓库，或将 `00_Code.zip` 解压到空目录。将同一版本的以下六个 ZIP 原样存入同一文件夹，例如项目根目录下的 `archives`。请保留文件名。
+可直接使用本仓库，或将 `00_Code.zip` 解压到空目录。将同一版本的以下 12 个 ZIP 原样存入同一文件夹，例如项目根目录下的 `archives`。请保留文件名。
 
 | 压缩包 | 内容 |
 |---|---|
 | `01_Study_Inputs.zip` | 最终切片清单、选片记录、质控结果、标签网格、抽样索引和 S12 固定输入 |
-| `02_Trained_Models.zip` | 六个主模型、两个 S12 对照模型的检查点及训练记录 |
+| `02_Trained_Models_01_R18_5k_10k.zip` | ResNet-18，每类 5,000 和 10,000 个图块 |
+| `02_Trained_Models_02_R18_20k.zip` | ResNet-18，每类 20,000 个图块 |
+| `02_Trained_Models_03_R101_5k.zip` | ResNet-101，每类 5,000 个图块 |
+| `02_Trained_Models_04_R101_10k.zip` | ResNet-101，每类 10,000 个图块 |
+| `02_Trained_Models_05_R101_20k.zip` | ResNet-101，每类 20,000 个图块 |
+| `02_Trained_Models_06_S12_head_only.zip` | S12 仅训练分类层，第 45 轮 |
+| `02_Trained_Models_07_S12_full_from_start.zip` | S12 从第一轮开始全量微调，第 40 轮 |
 | `03_Development.zip` | 开发组逐片 CSV、450 份预测缓存及统计结果 |
 | `03_Holdout.zip` | 留出组逐片 CSV、108 份主实验缓存、36 份对照缓存及统计结果 |
 | `03_Result_Index.zip` | 切片索引、文件路径、模型标识、配色及评价记录 |
 | `04_Supplement.zip` | 表 S1–S12、Data S3 和 Data S12 |
+
+**只恢复模型**　七个模型 ZIP 各自包含完整的权重文件和训练记录。选中全部七包，选择“解压到当前文件夹”，或将它们统一解压到项目根目录。所有文件会合并到同一个 `02_Trained_Models/` 目录。不要按压缩包名称分别创建文件夹。使用代码中的模型配置和索引时，请同时保留代码仓库或 `00_Code.zip` 中的文件。
 
 ```sh
 python restore_archives.py archives --verify-only
 python restore_archives.py archives
 ```
 
-[restore_archives.py](restore_archives.py) 在解压前核对全部六份 [SHA-256](data_checksums.sha256)，跳过相同文件，遇到冲突停止。可将命令中的 `archives` 换成压缩包实际所在目录。解压目标始终是脚本所在的项目根目录。下列分目录说明中的数据路径均以恢复后的结构为准。只查看补充表可直接打开 `04_Supplement.zip`。
+[restore_archives.py](restore_archives.py) 在解压前核对全部 12 份 [SHA-256](data_checksums.sha256)，跳过相同文件，遇到冲突停止。可将命令中的 `archives` 换成压缩包实际所在目录。解压目标始终是脚本所在的项目根目录。下列分目录说明中的数据路径均以恢复后的结构为准。只查看补充表可直接打开 `04_Supplement.zip`。
 
 [输入和脚本](01_Code_and_Raw_Data/README_zh.md) · [模型](02_Trained_Models/README_zh.md) · [结果](03_Results/README_zh.md) · [补充材料](04_Supplementary_Materials/README_zh.md)
 
@@ -68,7 +76,7 @@ python -m pip install -r requirements.txt
 
 ## 只读检查
 
-完整归档检查需要先恢复六个数据包并获取原图与蒙版。单独复核 S3 和 S12 时，只需对应的补充数据、代码及 Python 依赖。
+完整归档检查需要先恢复 12 个数据包并获取原图与蒙版。单独复核 S3 和 S12 时，只需对应的补充数据、代码及 Python 依赖。
 
 下面三条命令分别检查归档路径及模型校验值、S3 抽样划分、S12 验证预测与交叉熵。均不启动训练。
 
